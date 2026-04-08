@@ -1,0 +1,214 @@
+
+CREATE DATABASE OnlineStore;
+GO
+
+USE OnlineStore;
+
+CREATE TABLE Users (
+    Id INT PRIMARYKEY,
+    Name NVARCHAR(50) NOTNULL,
+    Email NVARCHAR(100) UNIQUE
+);
+
+CREATE TABLE Products (
+    Id INT PRIMARYKEY,
+    Name NVARCHAR(50),
+    Price DECIMAL(10,2)
+);
+
+CREATE TABLE Orders (
+    Id INT PRIMARYKEY,
+    UserId INT,
+    OrderDate DATETIME,
+FOREIGNKEY (UserId)REFERENCES Users(Id)
+);
+
+================= 10 ====================
+
+create table productsInside(
+prodctName nvarchar(30),
+orderId int not null,
+
+PRIMARY KEY (prodctName, orderId)
+)
+
+================= 11 ====================
+
+create table categories(
+	ID INT PRIMARY KEY,
+	NAME NVARCHAR(20) NOT NULL,
+)
+
+
+
+alter table Products
+add categorId int
+
+
+ALTER TABLE Products
+ADD CONSTRAINT fk_name
+FOREIGN KEY (categorId) 
+REFERENCES categories(id);
+
+
+================= 12 ====================
+
+
+create table employees(
+id int primary key,
+name nvarchar(30) not null,
+managername nvarchar(30) not null,
+managerid int unique
+)
+
+================= 13 ====================
+
+
+alter table Users 
+add phone nvarchar(10) not null 
+
+
+alter table Users 
+drop column phone
+
+
+================= 14 ====================
+
+
+
+ALTER TABLE Users
+ALTER COLUMN Name NVARCHAR(100);
+
+
+================= 15 ====================
+
+
+create table customers(
+id int primary key,
+name NVARCHAR(25) not null,
+phone NVARCHAR(25) 
+)
+
+================= 16 ====================
+
+
+create table payments(
+id int primary key,
+name NVARCHAR(25),
+paymentID int not null
+foreign key (paymentID) references Orders(id)
+)
+
+================= 17 ====================
+
+
+create table students (
+id int primary key,
+name NVARCHAR(50) not null
+)
+
+================= 18 ====================
+
+create table courses (
+id int primary key, 
+title nvarchar(30) not null
+)
+
+================= 19 ====================
+
+create table enrolledcourses(
+studentId int,
+courseId int,
+coursename nvarchar(30),
+foreign key (studentId) references Users(id) 
+
+)
+
+================= 20 ====================
+
+
+create table logs(
+id int primary key,
+massage nvarchar(100) not null,
+timestamp DATETIME DEFAULT GETDATE()
+)
+
+================= 21 ====================
+
+truncate table logs
+
+================= 22 ====================
+
+alter table customers
+drop column phone
+
+================= 23 ====================
+
+drop table customers
+
+================= 24 ====================
+
+create table customers(
+id INT IDENTITY(1,1) PRIMARY KEY,
+name nvarchar(30) not null 
+)
+
+================= 25 ====================
+
+create table onecolumnnotnull(
+one nvarchar(30) not null,
+tow nvarchar(30),
+)
+
+================= 26 ====================
+
+create table books(
+id INT IDENTITY(1,1) PRIMARY KEY,
+title nvarchar(30) not null,
+price DECIMAL(10,2)
+)
+
+================= 27 ====================
+
+create table authors(
+id INT IDENTITY(1,1) PRIMARY KEY,
+name nvarchar(30) not null,
+
+
+alter table books
+add authorID int
+
+
+ALTER TABLE books
+ADD CONSTRAINT FK_ConstraintName
+FOREIGN KEY (authorID)
+REFERENCES authors (id);
+
+================= 28 ====================
+
+create table ids(
+id int IDENTITY(1,1) primary key
+
+)
+
+
+================= 29 ====================
+
+create table NTD(
+number int,
+text nvarchar(30),
+date DATETIME,
+)
+
+
+================= 30 ====================
+
+create table frist(
+make nvarchar(30)
+)
+
+ALTER TABLE frist
+ADD CONSTRAINT makeunique UNIQUE (make);
+
+
+
